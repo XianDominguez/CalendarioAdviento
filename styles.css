@@ -86,3 +86,8 @@ header{margin-bottom:20px}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 
 .tree{font-size:0;height:147px;width:auto;image-rendering:pixelated;margin-bottom:8px}
+
+[hidden]{display:none!important}
+
+/* Imagen del modal: se ajusta sola, mantiene proporción y no deja barras de fondo */
+#m-img{display:block;width:auto;height:auto;max-width:100%;max-height:min(42vh,360px);margin:0 auto 16px;object-fit:contain;border-radius:18px;background:none;box-shadow:0 6px 18px rgba(58,29,37,.22)}

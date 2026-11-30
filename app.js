@@ -11,13 +11,14 @@
     del: k => { try { localStorage.removeItem(k); } catch {} }
   };
 
-  let dias = [], previewOn = false;
+  let dias = [], previewOn = false, clockOffset = 0;
+  const now = () => new Date(Date.now() + clockOffset);   // hora del servidor si hay conexión
   const params = new URLSearchParams(location.search);
   if (params.get('preview') === '1') { store.set(UI_KEY, '1'); previewOn = true; }
 
   // Día máximo abierto según la fecha real del dispositivo
   function maxDay() {
-    const n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    const n = now(), y = n.getFullYear(), m = n.getMonth();
     if (y < YEAR || (y === YEAR && m < 11)) return 0;
     if (y > YEAR || m > 11) return TOTAL;
     return Math.min(n.getDate(), TOTAL);
@@ -29,6 +30,8 @@
     try {
       const r = await fetch(`dias.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!r.ok) throw 0;
+      const sv = Date.parse(r.headers.get('Date'));
+      if (!isNaN(sv)) clockOffset = sv + (+r.headers.get('Age') || 0) * 1000 - Date.now();
       const j = await r.json();
       store.set(CACHE_KEY, JSON.stringify(j));
       return j;
@@ -81,9 +84,10 @@
     $('m-titulo').textContent = d.titulo || '';
     $('m-msg').textContent = d.mensaje || '';
     const img = $('m-img');
-    if (d.imagen) { img.src = d.imagen; img.hidden = false; img.onerror = () => (img.hidden = true); } else img.hidden = true;
+    img.onerror = null; img.removeAttribute('src'); img.hidden = true;   // limpiar la imagen anterior
+    if (d.imagen) { img.onerror = () => { img.hidden = true; }; img.onload = () => { img.hidden = false; }; img.src = d.imagen; }
     const a = $('m-link');
-    if (d.enlaceUrl) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; } else a.hidden = true;
+    if (d.enlaceUrl) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; } else { a.removeAttribute('href'); a.textContent = ''; a.hidden = true; }
     $('modal').hidden = false;
     $('modal').querySelector('.sheet').scrollTop = 0;
     document.body.style.overflow = 'hidden';
@@ -96,7 +100,7 @@
   // Cuenta atrás hasta el 1 de diciembre
   function tick() {
     if (maxDay() > 0) { if (!$('cuentaatras').hidden) render(); return; }
-    let s = Math.max(0, Math.floor((new Date(YEAR, 11, 1) - new Date()) / 1000));
+    let s = Math.max(0, Math.floor((new Date(YEAR, 11, 1) - now()) / 1000));
     const p = [['días', 86400], ['horas', 3600], ['min', 60], ['seg', 1]].map(([l, v]) => {
       const x = Math.floor(s / v); s -= x * v;
       return `<div><b>${String(x).padStart(2, '0')}</b><span>${l}</span></div>`;

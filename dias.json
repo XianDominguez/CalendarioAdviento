@@ -1,26 +1,26 @@
 [
   {
     "dia": 1,
-    "titulo": "Empieza la cuenta atrás",
-    "mensaje": "Hola, mi amor.\n\nHe preparado 24 pequeñas puertas para que diciembre sea más bonito. Cada día encontrarás una carta, un recuerdo, un vale o un pequeño reto.\n\nGracias por ser mi hogar favorito.\n\nTe quiero muchísimo.",
-    "imagen": "",
+    "titulo": "Para ti",
+    "mensaje": "Amoooor\n\nNo te ibas a quedar sin tu supercalendario de adviento, aunque sea digital :( \n\nPorque todo lo que haces por mí, porque me ayudas siempre que puedes, por cómo eres, por la relación tan bonita que tenemos, porque te lo mereces, porque eres la mejor, porque eres la más guapa, porque te quiero mucho.\n\nTE AMO MUCHIIIIISIMOOO <3",
+    "imagen": "./ojoscor.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "carta"
   },
   {
     "dia": 2,
-    "titulo": "Vale por una tarde de manta y peli",
-    "mensaje": "Este vale te da derecho a:\n\n• Elegir la película que quieras (sin quejas)\n• Chocolate caliente preparado por mí\n• Mantita, abrazos y cero prisas\n\nCanjeable cuando quieras en diciembre.",
-    "imagen": "",
+    "titulo": "Vale por un masaje de 5 minutazos",
+    "mensaje": "Este vale te da derecho a:\n\n• Elegir el momento que quieras para que lo haga (sin quejas)\n• Tu decides donde y como lo hago\n• De regalo trae unos besos y abrazos\n\nCanjeable cuando quieras en diciembre.",
+    "imagen": "./vale-masaje-5min.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta"
+    "tipo": "vale"
   },
   {
     "dia": 3,
-    "titulo": "Aquel día que no olvidaré",
-    "mensaje": "Hay momentos que parecen pequeños y acaban siendo los más grandes.\n\nAcuérdate de esta foto: de cómo nos reíamos sin motivo y de que el mundo se quedaba muy quieto.\n\nPon aquí la historia de vuestro recuerdo.",
+    "titulo": "Una cancion que me recuerda a ti",
+    "mensaje": "   \n\n             \n\n  ",
     "imagen": "",
     "enlaceTexto": "Nuestra canción",
     "enlaceUrl": "https://music.youtube.com",
