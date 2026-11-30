@@ -1,0 +1,157 @@
+(() => {
+  const YEAR = 2026, TOTAL = 24;
+  const K = d => `adviento_${YEAR}_dia_${d}`;
+  const UI_KEY = `adviento_${YEAR}_preview_ui`, CACHE_KEY = `adviento_${YEAR}_dias_cache`;
+  const $ = id => document.getElementById(id);
+  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯' };
+  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto' };
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+    del: k => { try { localStorage.removeItem(k); } catch {} }
+  };
+
+  let dias = [], previewOn = false;
+  const params = new URLSearchParams(location.search);
+  if (params.get('preview') === '1') { store.set(UI_KEY, '1'); previewOn = true; }
+
+  // Día máximo abierto según la fecha real del dispositivo
+  function maxDay() {
+    const n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    if (y < YEAR || (y === YEAR && m < 11)) return 0;
+    if (y > YEAR || m > 11) return TOTAL;
+    return Math.min(n.getDate(), TOTAL);
+  }
+  const isReady = d => d && d.listo !== false;
+  const isOpened = n => store.get(K(n)) === '1';
+
+  async function loadData() {
+    try {
+      const r = await fetch(`dias.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      store.set(CACHE_KEY, JSON.stringify(j));
+      return j;
+    } catch {
+      try { return JSON.parse(store.get(CACHE_KEY)) || []; } catch { return []; }
+    }
+  }
+
+  function render() {
+    const max = maxDay(), grid = $('grid');
+    grid.innerHTML = '';
+    let opened = 0;
+    for (let n = 1; n <= TOTAL; n++) {
+      const d = dias.find(x => x.dia === n);
+      const unlocked = previewOn || n <= max;
+      const open = isOpened(n);
+      if (open) opened++;
+      const b = document.createElement('button');
+      b.className = 'door ' + (open ? 'opened' : unlocked && isReady(d) ? 'available' : 'locked');
+      b.dataset.n = n;
+      const num = document.createElement('span'); num.className = 'n'; num.textContent = n;
+      const ic = document.createElement('small');
+      ic.textContent = open ? (ICON[d && d.tipo] || '✨') : !unlocked ? '🔒' : isReady(d) ? '' : '⏳';
+      b.append(num, ic);
+      b.onclick = () => onDoor(n, b);
+      grid.appendChild(b);
+    }
+    const c = $('contador');
+    c.hidden = max === 0 && !previewOn;
+    c.textContent = `${opened} de ${TOTAL} puertas abiertas`;
+    $('cuentaatras').hidden = max !== 0 || previewOn;
+  }
+
+  function onDoor(n, el) {
+    const d = dias.find(x => x.dia === n);
+    const real = n <= maxDay();
+    if (!previewOn && !real) {
+      shake(el);
+      return toast(maxDay() === 0 ? 'Todavía no es diciembre 🎄' : `Esta puerta se abre el ${n} de diciembre`);
+    }
+    if (!isReady(d)) { shake(el); return toast('Esta sorpresa se está preparando… ⏳'); }
+    const first = !isOpened(n);
+    if (real && first) store.set(K(n), '1');   // la vista previa no guarda progreso
+    showModal(d);
+    if (real && first) { render(); const nb = document.querySelector(`[data-n="${n}"]`); nb && nb.classList.add('pop'); }
+  }
+
+  function showModal(d) {
+    $('m-tipo').textContent = `${ICON[d.tipo] || '✨'} ${LABEL[d.tipo] || 'Sorpresa'} · Día ${d.dia}`;
+    $('m-titulo').textContent = d.titulo || '';
+    $('m-msg').textContent = d.mensaje || '';
+    const img = $('m-img');
+    if (d.imagen) { img.src = d.imagen; img.hidden = false; img.onerror = () => (img.hidden = true); } else img.hidden = true;
+    const a = $('m-link');
+    if (d.enlaceUrl) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; } else a.hidden = true;
+    $('modal').hidden = false;
+    $('modal').querySelector('.sheet').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { $('modal').hidden = true; document.body.style.overflow = ''; }
+  function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  let tt;
+  function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2200); }
+
+  // Cuenta atrás hasta el 1 de diciembre
+  function tick() {
+    if (maxDay() > 0) { if (!$('cuentaatras').hidden) render(); return; }
+    let s = Math.max(0, Math.floor((new Date(YEAR, 11, 1) - new Date()) / 1000));
+    const p = [['días', 86400], ['horas', 3600], ['min', 60], ['seg', 1]].map(([l, v]) => {
+      const x = Math.floor(s / v); s -= x * v;
+      return `<div><b>${String(x).padStart(2, '0')}</b><span>${l}</span></div>`;
+    });
+    $('cd').innerHTML = p.join('');
+  }
+
+  // Vista previa oculta: ?preview=1 o 5 toques seguidos en el título
+  function syncPreviewUI() {
+    $('pv').hidden = store.get(UI_KEY) !== '1';
+    $('pv-sw').checked = previewOn;
+  }
+  let taps = 0, tapT;
+  $('titulo').addEventListener('click', () => {
+    taps++; clearTimeout(tapT); tapT = setTimeout(() => (taps = 0), 1500);
+    if (taps >= 5) { taps = 0; store.set(UI_KEY, '1'); syncPreviewUI(); }
+  });
+  $('pv-sw').onchange = e => { previewOn = e.target.checked; render(); };
+  $('pv-x').onclick = () => { store.del(UI_KEY); previewOn = false; syncPreviewUI(); render(); };
+
+  // Abrir todas: marca como abiertas todas las puertas con listo != false (solo para pruebas)
+  $('pv-all').onclick = () => {
+    dias.forEach(d => { if (isReady(d)) store.set(K(d.dia), '1'); });
+    previewOn = true; syncPreviewUI(); render(); toast('Todas abiertas (modo prueba)');
+  };
+  $('pv-reset').onclick = () => {
+    for (let n = 1; n <= TOTAL; n++) store.del(K(n));
+    render(); toast('Progreso reiniciado');
+  };
+
+  $('cerrar').onclick = closeModal;
+  $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); tick(); } });
+
+  (async () => {
+    syncPreviewUI();
+    dias = await loadData();
+    render(); tick();
+    setInterval(tick, 1000);
+    const reload = async () => { dias = await loadData(); render(); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reload(); });
+  })();
+
+  // Decoración: luces y nieve
+  (function decor() {
+    const cols = ['#e5384f', '#f2c46d', '#3fae7a', '#6ab6f0'], L = $('lights');
+    for (let i = 0; i < 16; i++) { const b = document.createElement('i'); b.style.background = cols[i % 4]; b.style.animationDelay = (i % 5) * 0.45 + 's'; b.style.boxShadow = `0 0 8px ${cols[i % 4]}`; L.appendChild(b); }
+    const S = $('snow');
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement('i'); f.textContent = '❄';
+      f.style.left = Math.random() * 100 + '%'; f.style.fontSize = 8 + Math.random() * 10 + 'px';
+      f.style.animationDuration = 9 + Math.random() * 10 + 's'; f.style.animationDelay = -Math.random() * 18 + 's';
+      f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); S.appendChild(f);
+    }
+  })();
+
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adviento">
+<meta name="theme-color" content="#2b1420">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>Nuestro Adviento</title>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main id="app">
+  <header>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+    <div class="scene">
+      <img class="char" src="personaje-el.png" alt="Él">
+      <img class="tree" src="arbol.png" alt="">
+      <img class="char" src="personaje-ella.png" alt="Ella">
+    </div>
+    <h1 id="titulo">Nuestro Adviento</h1>
+    <p id="subtitulo">24 pequeñas sorpresas de Navidad, solo para ti</p>
+    <p id="contador" class="pill" hidden></p>
+  </header>
+  <section id="cuentaatras" hidden>
+    <p>La primera puerta se abre en</p>
+    <div id="cd" class="cd"></div>
+  </section>
+  <section id="grid" class="grid" aria-label="Puertas del calendario"></section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+    <button id="cerrar" class="close" aria-label="Cerrar">✕</button>
+    <div class="grab"></div>
+    <p id="m-tipo" class="tipo"></p>
+    <h2 id="m-titulo"></h2>
+    <img id="m-img" alt="" hidden>
+    <p id="m-msg" class="msg"></p>
+    <a id="m-link" class="btn" target="_blank" rel="noopener" hidden></a>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="pv" class="pv" hidden>
+  <label><input type="checkbox" id="pv-sw"> Vista previa</label>
+  <button id="pv-all">Abrir todas</button>
+  <button id="pv-reset">Reiniciar</button>
+  <button id="pv-x" aria-label="Ocultar">✕</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
