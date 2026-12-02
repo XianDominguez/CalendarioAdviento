@@ -1,9 +1,9 @@
 [
   {
     "dia": 1,
-    "titulo": "Para ti",
-    "mensaje": "Amoooor\n\nNo te ibas a quedar sin tu supercalendario de adviento, aunque sea digital :( \n\nPor todo lo que haces por mí, porque me ayudas siempre que puedes, por cómo eres, por la relación tan bonita que tenemos, porque te lo mereces, porque eres la mejor, porque eres la más guapa, porque te quiero mucho.\n\nTE AMO MUCHIIIIISIMOOO <3",
-    "imagen": "./ojoscor.png",
+    "titulo": "Empieza la cuenta atrás",
+    "mensaje": "Amooooor\n\n  No te ibas a quedar sin tu supercalendario de adviento, aunque sea digital :( \n\n Por todo lo que haces por mi, porque me ayudas siempre que puedes, por como eres, por la relacion tan bonita que tenemos, porque te lo mereces, porque eres la mejor, porque eres la mas guapa, porque te quiero mucho. \n\n TE AMO MUCHIIIIIISIMOOO <3",
+    "imagen": "ojoscor.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "carta"
@@ -12,7 +12,7 @@
     "dia": 2,
     "titulo": "Vale por un masaje de 5 minutazos",
     "mensaje": "Este vale te da derecho a:\n\n• Elegir el momento que quieras para que lo haga (sin quejas)\n• Tu decides donde y como lo hago\n• De regalo trae unos besos y abrazos\n\nCanjeable cuando quieras en diciembre.",
-    "imagen": "./vale-masaje-5min.png",
+    "imagen": "vale-masaje-5min.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "vale"
@@ -20,31 +20,33 @@
   {
     "dia": 3,
     "titulo": "Una cancion que me recuerda a ti",
-    "mensaje": "Es una cancion muy guay, de mi artista favorito, no creo que la adivines pero yo creo que nos representa.\n\n Me gusta que te guste Lucho, compartir cosas contigo, cantar contigo en el coche, estar contigo me encanta, un bechito para ti.\n\n Siempre sordo de un pie, y siempre ...  ",
+    "mensaje": "Es una cancion muy guay, de mi artista favorito, no creo que lo adivines pero creo que nos representa.\n\n Me gusta que te guste Lucho, compartir cosas contigo, cantar contigo en el coche, estar contigo me encanta, un bechito para ti.\n\n Siempre sordo de un pie y siempre ...",
     "imagen": "",
     "enlaceTexto": "La canción",
-    "enlaceUrl": "https://open.spotify.com/intl-es/track/4YfiXtaSvZsRKwHwdI0qcL?si=e26f68f5850741d9",
+    "enlaceUrl": "https://open.spotify.com/intl-es/track/4YfiXtaSvZsRKwHwdI0qcL?autoplay_ok=1",
     "tipo": "recuerdo"
   },
   {
     "dia": 4,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "Un vídeo muy chulo",
+    "mensaje": "Por mas momentos asi juntos, muuuchas mas comidas juntos (sobre todo hamburguesitas ;)\n Te amo.",
     "imagen": "",
+    "video": "videos/felisidad.mp4",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta",
-    "listo": false
+    "tipo": "video"
   },
   {
     "dia": 5,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "Nuestro Wordle",
+    "mensaje": "Adivina la palabra de 5 letras en 6 intentos.\nVerde: letra en su sitio. Amarillo: está, pero en otro lugar. Gris: no está.",
+    "palabra": "BESOS",
+    "intentos": 6,
+    "mensajeFinal": "Muy buenaa amooor, ahora toca cobrartelo, guardatelo para cuando llegue <3 ",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "vale",
-    "listo": false
+    "tipo": "wordle"
   },
   {
     "dia": 6,

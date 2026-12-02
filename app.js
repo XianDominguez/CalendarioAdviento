@@ -3,8 +3,8 @@
   const K = d => `adviento_${YEAR}_dia_${d}`;
   const UI_KEY = `adviento_${YEAR}_preview_ui`, CACHE_KEY = `adviento_${YEAR}_dias_cache`;
   const $ = id => document.getElementById(id);
-  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯' };
-  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto' };
+  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯', video: '🎬', wordle: '🔤' };
+  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto', video: 'Vídeo', wordle: 'Wordle' };
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -75,24 +75,130 @@
     if (!isReady(d)) { shake(el); return toast('Esta sorpresa se está preparando… ⏳'); }
     const first = !isOpened(n);
     if (real && first) store.set(K(n), '1');   // la vista previa no guarda progreso
-    showModal(d);
+    showModal(d, real);
     if (real && first) { render(); const nb = document.querySelector(`[data-n="${n}"]`); nb && nb.classList.add('pop'); }
   }
 
-  function showModal(d) {
+  function buildVideo(d) {
+    const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(d.video);
+    if (m) {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1&rel=0`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = d.titulo || 'Vídeo';
+      return f;
+    }
+    const v = document.createElement('video');
+    v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+    if (d.imagen) v.poster = d.imagen;
+    v.src = d.video;
+    v.onerror = () => { const p = document.createElement('p'); p.textContent = 'No se ha podido cargar el vídeo.'; v.replaceWith(p); };
+    return v;
+  }
+
+  // ---------- Wordle propio ----------
+  let wKey = null;
+  const norm = s => s.toUpperCase().replace(/Ñ/g, '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, 'Ñ');
+  function stopWordle() { if (wKey) { document.removeEventListener('keydown', wKey); wKey = null; } }
+  function startWordle(d, persist, onDone) {
+    const target = norm(d.palabra).replace(/[^A-ZÑ]/g, ''), N = target.length, MAX = d.intentos || 6;
+    const SK = `adviento_${YEAR}_wordle_${d.dia}`;
+    let guesses = [], cur = '';
+    if (persist) { try { guesses = JSON.parse(store.get(SK)) || []; } catch {} }
+    const root = $('m-wordle'); root.innerHTML = '';
+    const board = document.createElement('div'); board.className = 'wb';
+    const rows = [], tiles = [];
+    for (let r = 0; r < MAX; r++) {
+      const row = document.createElement('div'); row.className = 'wr'; row.style.setProperty('--n', N);
+      const t = [];
+      for (let c = 0; c < N; c++) { const x = document.createElement('div'); x.className = 'wt'; row.appendChild(x); t.push(x); }
+      board.appendChild(row); rows.push(row); tiles.push(t);
+    }
+    const kb = document.createElement('div'); kb.className = 'wk'; const keyEls = {};
+    [['Q','W','E','R','T','Y','U','I','O','P'], ['A','S','D','F','G','H','J','K','L','Ñ'], ['ENTER','Z','X','C','V','B','N','M','⌫']].forEach(line => {
+      const r = document.createElement('div');
+      line.forEach(k => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = k === 'ENTER' ? 'Enviar' : k;
+        if (k.length > 1 || k === '⌫') b.className = 'w';
+        b.onclick = () => press(k); r.appendChild(b); keyEls[k] = b;
+      });
+      kb.appendChild(r);
+    });
+    root.append(board, kb);
+
+    const won = () => guesses.length && guesses[guesses.length - 1] === target;
+    const over = () => won() || guesses.length >= MAX;
+    function score(g) {
+      const res = Array(N).fill('x'), pool = {};
+      for (let i = 0; i < N; i++) { if (g[i] === target[i]) res[i] = 'c'; else pool[target[i]] = (pool[target[i]] || 0) + 1; }
+      for (let i = 0; i < N; i++) if (res[i] !== 'c' && pool[g[i]] > 0) { res[i] = 'p'; pool[g[i]]--; }
+      return res;
+    }
+    function paint(animRow) {
+      const best = {};
+      for (let r = 0; r < MAX; r++) {
+        const g = guesses[r], sc = g ? score(g) : null;
+        for (let c = 0; c < N; c++) {
+          const t = tiles[r][c]; t.style.animationDelay = '';
+          if (g) {
+            t.textContent = g[c]; t.className = 'wt ' + sc[c] + (r === animRow ? ' flip' : '');
+            if (r === animRow) t.style.animationDelay = c * 0.18 + 's';
+            const rank = { x: 1, p: 2, c: 3 };
+            if (!best[g[c]] || rank[sc[c]] > rank[best[g[c]]]) best[g[c]] = sc[c];
+          } else if (r === guesses.length && !over()) {
+            t.textContent = cur[c] || ''; t.className = 'wt' + (cur[c] ? ' f' : '');
+          } else { t.textContent = ''; t.className = 'wt'; }
+        }
+      }
+      Object.keys(keyEls).forEach(k => { if (k.length === 1 && k !== '⌫') keyEls[k].className = best[k] || ''; });
+      kb.hidden = over() && animRow === undefined;
+    }
+    function press(k) {
+      if (over()) return;
+      if (k === 'ENTER') {
+        if (cur.length < N) { const row = rows[guesses.length]; shake(row); return toast(`Faltan letras: son ${N}`); }
+        guesses.push(cur); cur = '';
+        if (persist) store.set(SK, JSON.stringify(guesses));
+        paint(guesses.length - 1);
+        if (over()) setTimeout(() => { kb.hidden = true; onDone(!!won()); }, N * 180 + 600);
+      } else if (k === '⌫') { cur = cur.slice(0, -1); paint(); }
+      else if (cur.length < N) { cur += k; paint(); }
+    }
+    wKey = e => {
+      if ($('modal').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Enter') press('ENTER');
+      else if (e.key === 'Backspace') press('⌫');
+      else { const k = norm(e.key); if (/^[A-ZÑ]$/.test(k)) press(k); }
+    };
+    document.addEventListener('keydown', wKey);
+    paint();
+    if (over()) onDone(!!won());
+  }
+
+  function showModal(d, persist) {
+    const isW = d.tipo === 'wordle' && !!d.palabra;
     $('m-tipo').textContent = `${ICON[d.tipo] || '✨'} ${LABEL[d.tipo] || 'Sorpresa'} · Día ${d.dia}`;
     $('m-titulo').textContent = d.titulo || '';
     $('m-msg').textContent = d.mensaje || '';
     const img = $('m-img');
     img.onerror = null; img.removeAttribute('src'); img.hidden = true;   // limpiar la imagen anterior
-    if (d.imagen) { img.onerror = () => { img.hidden = true; }; img.onload = () => { img.hidden = false; }; img.src = d.imagen; }
-    const a = $('m-link');
-    if (d.enlaceUrl) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; } else { a.removeAttribute('href'); a.textContent = ''; a.hidden = true; }
+    if (d.imagen && !d.video) { img.onerror = () => { img.hidden = true; }; img.onload = () => { img.hidden = false; }; img.src = d.imagen; }
+    const vid = $('m-video'); vid.innerHTML = ''; vid.hidden = !d.video;
+    if (d.video) vid.appendChild(buildVideo(d));
+    stopWordle();
+    const w = $('m-wordle'), fin = $('m-final'), a = $('m-link');
+    w.innerHTML = ''; w.hidden = !isW; fin.hidden = true; fin.textContent = '';
+    if (d.enlaceUrl && !isW) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; }
+    else { a.removeAttribute('href'); a.textContent = ''; a.hidden = true; }
+    if (isW) startWordle(d, persist, ok => {
+      const t = (ok ? '' : `La palabra era ${d.palabra.toUpperCase()}.\n\n`) + (d.mensajeFinal || (ok ? '¡Lo has conseguido! 💛' : ''));
+      fin.textContent = t.trim(); fin.hidden = !t.trim();
+      if (d.enlaceUrl) { a.href = d.enlaceUrl; a.textContent = d.enlaceTexto || 'Abrir enlace'; a.hidden = false; }
+    });
     $('modal').hidden = false;
     $('modal').querySelector('.sheet').scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
-  function closeModal() { $('modal').hidden = true; document.body.style.overflow = ''; }
+  function closeModal() { $('modal').hidden = true; document.body.style.overflow = ''; $('m-video').innerHTML = ''; stopWordle(); }
   function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   let tt;
   function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 2200); }

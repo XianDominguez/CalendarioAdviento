@@ -91,3 +91,28 @@ header{margin-bottom:20px}
 
 /* Imagen del modal: se ajusta sola, mantiene proporción y no deja barras de fondo */
 #m-img{display:block;width:auto;height:auto;max-width:100%;max-height:min(42vh,360px);margin:0 auto 16px;object-fit:contain;border-radius:18px;background:none;box-shadow:0 6px 18px rgba(58,29,37,.22)}
+
+/* Vídeo */
+#m-video{margin:0 0 16px}
+#m-video video,#m-video iframe{display:block;width:100%;border:0;border-radius:18px;background:#000;max-height:56vh}
+#m-video iframe{aspect-ratio:16/9}
+#m-video p{margin:0;padding:14px;text-align:center;background:rgba(58,29,37,.08);border-radius:14px}
+/* Wordle */
+.wb{display:grid;gap:6px;max-width:340px;margin:0 auto 16px}
+.wr{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
+.wt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 1.6rem var(--sans);border:2px solid rgba(58,29,37,.22);border-radius:10px;color:var(--ink-dark);background:#fff8ea}
+.wt.f{border-color:var(--ink-dark);animation:pop2 .12s}
+.wt.c{background:#25694d;border-color:#25694d;color:#fff}
+.wt.p{background:#c98f2a;border-color:#c98f2a;color:#fff}
+.wt.x{background:#8f7f83;border-color:#8f7f83;color:#fff}
+.wt.flip{animation:flip .5s backwards}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+@keyframes pop2{50%{transform:scale(1.1)}}
+.wk{display:flex;flex-direction:column;gap:6px;margin:0 auto 16px;max-width:420px}
+.wk>div{display:flex;gap:5px;justify-content:center}
+.wk button{flex:1;min-width:0;height:48px;padding:0;border:0;border-radius:8px;background:rgba(58,29,37,.16);color:var(--ink-dark);font:600 .95rem var(--sans);touch-action:manipulation}
+.wk button.w{flex:1.6;font-size:.72rem}
+.wk button.c{background:#25694d;color:#fff}
+.wk button.p{background:#c98f2a;color:#fff}
+.wk button.x{background:#8f7f83;color:#fff}
+.final{white-space:pre-line;font-family:var(--serif);font-size:1.08rem;line-height:1.55;margin:0 0 20px;padding:16px;border-radius:16px;background:rgba(37,105,77,.12)}
