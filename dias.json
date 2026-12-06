@@ -50,13 +50,12 @@
   },
   {
     "dia": 6,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
+    "titulo": "No me apetece cocinar",
+    "mensaje": "Este vale te da derecho a:\n\n• Elegir un dia para que yo haga la comida o la cena \n• Tu decides lo que comemos \n• No me puedo quejar ni posponerlo\n• Puedo pedirte ayuda en algun momento pero no todo el rato \n\nCanjeable cuando quieras.",
+    "imagen": "./cocinar.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "recuerdo",
-    "listo": false
+    "tipo": "vale"
   },
   {
     "dia": 7,
