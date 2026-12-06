@@ -116,3 +116,75 @@ header{margin-bottom:20px}
 .wk button.p{background:#c98f2a;color:#fff}
 .wk button.x{background:#8f7f83;color:#fff}
 .final{white-space:pre-line;font-family:var(--serif);font-size:1.08rem;line-height:1.55;margin:0 0 20px;padding:16px;border-radius:16px;background:rgba(37,105,77,.12)}
+
+/* Cuenta atrás a la siguiente puerta */
+#siguiente{text-align:center;margin:0 0 22px;padding:16px;border-radius:22px;background:rgba(255,255,255,.06)}
+#siguiente p{margin:0 0 10px;color:var(--muted)}
+#siguiente b.d{color:var(--gold)}
+
+/* Heardle */
+#m-heardle{margin:0 0 16px}
+.hb{position:relative;height:14px;border-radius:99px;background:rgba(58,29,37,.14);overflow:hidden;margin:0 0 16px}
+.ha{position:absolute;left:0;top:0;bottom:0;background:rgba(162,74,94,.35);transition:width .3s}
+.hp{position:absolute;left:0;top:0;bottom:0;background:#a24a5e;width:0}
+.hb i{position:absolute;top:0;bottom:0;width:2px;background:var(--card-open)}
+.hd .hb i{display:none}
+.hplay{display:block;width:72px;height:72px;margin:0 auto 8px;border:0;border-radius:50%;background:var(--bg);color:var(--gold);font-size:1.8rem;touch-action:manipulation}
+.hinfo{text-align:center;margin:0 0 14px;font-size:.92rem;color:#7a4a56}
+.hl{display:grid;gap:6px;margin:0 0 14px}
+.hr{display:flex;gap:10px;align-items:center;min-height:40px;padding:8px 12px;border-radius:12px;border:2px solid rgba(58,29,37,.18);background:#fff8ea;font-size:.95rem}
+.hr .t{font-weight:700;min-width:30px;color:#a24a5e}
+.hr .v{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr.ok{background:#25694d;border-color:#25694d;color:#fff}
+.hr.ok .t{color:#fff}
+.hr.no{background:#f3d3d6;border-color:#c0505f}
+.hr.sk{background:rgba(58,29,37,.08);color:#7a4a56;font-style:italic}
+.hf{display:grid;gap:8px}
+.hf input{width:100%;padding:14px;border-radius:14px;border:2px solid rgba(58,29,37,.25);background:#fff;font:1rem var(--sans);color:var(--ink-dark);-webkit-user-select:text;user-select:text}
+.hf .row{display:flex;gap:8px}
+.hf button{flex:1;padding:14px;border:0;border-radius:14px;font:600 1rem var(--sans);touch-action:manipulation}
+.hg{background:var(--bg);color:var(--gold)}
+.hs{background:rgba(58,29,37,.14);color:var(--ink-dark)}
+
+/* Botón de puntos */
+.pbtn{border:0;font-family:var(--sans);margin-left:6px;touch-action:manipulation}
+
+/* Minijuegos */
+#m-game{margin:0 0 16px}
+.gbtn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--bg);color:var(--gold);font:600 1rem var(--sans);margin:0 0 12px;touch-action:manipulation}
+.gbtn:disabled{opacity:.5}
+.gbtn.alt{background:rgba(58,29,37,.14);color:var(--ink-dark)}
+.ghud{display:flex;justify-content:space-between;font-weight:700;margin:0 0 10px;color:#7a4a56}
+.gres{text-align:center;padding:16px;border-radius:16px;background:rgba(37,105,77,.12);margin:0 0 12px}
+.gres b{display:block;font:600 1.9rem var(--serif)}
+.gres span{font-size:.92rem;color:#5f4a50}
+/* Patos */
+.pcv{display:block;width:100%;max-width:360px;aspect-ratio:320/300;margin:0 auto 10px;border-radius:18px;touch-action:manipulation;box-shadow:0 6px 18px rgba(58,29,37,.25)}
+/* Dardos */
+.dcv{display:block;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto 12px;touch-action:manipulation}
+/* Puzzle */
+.pz{position:relative;display:grid;margin:0 auto 12px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(58,29,37,.25);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pz>.pc{background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);cursor:pointer}
+.pz.done>.pc{box-shadow:none}
+.pz>.pc.sel{outline:3px solid var(--gold);outline-offset:-3px;filter:brightness(1.15)}
+.peek{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .25s;pointer-events:none}
+.peek.on{opacity:1}
+/* Sopa de letras */
+.sg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;max-width:420px;margin:0 auto 14px;padding:8px;border-radius:16px;background:#fff8ea;border:2px solid rgba(58,29,37,.18);touch-action:none;-webkit-user-select:none;user-select:none}
+.sg div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 clamp(11px,calc((100vw - 64px)/var(--n)*.55),24px) var(--sans);border-radius:8px;color:var(--ink-dark)}
+.sg .sel{background:var(--gold)}
+.sg .f0{background:#9fd6bd}.sg .f1{background:#f4b5bd}.sg .f2{background:#b9d3f2}
+.sg .f3{background:#f3d78f}.sg .f4{background:#d4bdf0}.sg .f5{background:#f7c8a0}
+.sw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}
+.sw span{padding:5px 10px;border-radius:99px;background:rgba(58,29,37,.1);font-size:.85rem;font-weight:600}
+.sw span.ok{background:#25694d;color:#fff;text-decoration:line-through}
+/* Recompensas */
+.rh{font:600 1.1rem var(--serif);margin:14px 0 8px}
+.rw{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#fff8ea;border:2px solid rgba(58,29,37,.14);margin:0 0 10px}
+.rw .i{font-size:1.8rem}
+.rw .x{flex:1;min-width:0}
+.rw .x b{display:block}
+.rw .x small{color:#7a4a56}
+.rw button{border:0;border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--gold);font:600 .95rem var(--sans);touch-action:manipulation}
+.rw button:disabled{opacity:.4}
+.rw.used{opacity:.7}

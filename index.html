@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Adviento">
 <meta name="theme-color" content="#2b1420">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<link rel="icon" href="images/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
 <title>Nuestro Adviento</title>
@@ -20,17 +20,22 @@
   <header>
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div class="scene">
-      <img class="char" src="personaje-el.png" alt="Él">
-      <img class="tree" src="arbol.png" alt="">
-      <img class="char" src="personaje-ella.png" alt="Ella">
+      <img class="char" src="images/personaje-el.png" alt="Él">
+      <img class="tree" src="images/arbol.png" alt="">
+      <img class="char" src="images/personaje-ella.png" alt="Ella">
     </div>
     <h1 id="titulo">Nuestro Adviento</h1>
     <p id="subtitulo">24 pequeñas sorpresas de Navidad, solo para ti</p>
     <p id="contador" class="pill" hidden></p>
+    <button id="puntos" class="pill pbtn" type="button" hidden></button>
   </header>
   <section id="cuentaatras" hidden>
     <p>La primera puerta se abre en</p>
     <div id="cd" class="cd"></div>
+  </section>
+  <section id="siguiente" hidden>
+    <p id="sig-txt"></p>
+    <div id="cd2" class="cd"></div>
   </section>
   <section id="grid" class="grid" aria-label="Puertas del calendario"></section>
 </main>
@@ -45,6 +50,8 @@
      <img id="m-img" alt="" hidden>
     <div id="m-video" hidden></div>
     <div id="m-wordle" hidden></div>
+    <div id="m-heardle" hidden></div>
+    <div id="m-game" hidden></div>
     <p id="m-final" class="final" hidden></p>
     <a id="m-link" class="btn" target="_blank" rel="noopener" hidden></a>
   </div>

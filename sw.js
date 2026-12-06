@@ -1,5 +1,5 @@
 // Sube la versión si cambias archivos de la app (no hace falta para dias.json)
-const CACHE = 'adviento-2026-v6';
+const CACHE = 'adviento-2026-v9';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'arbol.png', 'personaje-el.png', 'personaje-ella.png'];
 
 self.addEventListener('install', e => {
@@ -11,10 +11,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  // Vídeos y peticiones por rangos: que los gestione el navegador directamente
-  if (req.headers.has('range') || /\.(mp4|mov|m4v|webm)$/i.test(url.pathname)) return;
+  // Vídeos, audios y peticiones por rangos: que los gestione el navegador directamente
+  if (req.headers.has('range') || /\.(mp4|mov|m4v|webm|mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)) return;
   // dias.json: SIEMPRE red, nunca caché (el navegador resuelve el fallo en app.js)
-  if (url.pathname.endsWith('/dias.json') || url.pathname.endsWith('dias.json')) {
+  if (url.pathname.endsWith('dias.json') || url.pathname.endsWith('recompensas.json')) {
     e.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }

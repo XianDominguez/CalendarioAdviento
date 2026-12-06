@@ -1,0 +1,33 @@
+[
+  {
+    "id": "peli",
+    "titulo": "Peli y manta: elige tú",
+    "coste": 50,
+    "icono": "🎬"
+  },
+  {
+    "id": "masaje",
+    "titulo": "Masaje de 10 minutos",
+    "coste": 80,
+    "icono": "💆",
+    "repetible": true
+  },
+  {
+    "id": "desayuno",
+    "titulo": "Desayuno en la cama",
+    "coste": 120,
+    "icono": "🥐"
+  },
+  {
+    "id": "cena",
+    "titulo": "Cena en tu sitio favorito",
+    "coste": 200,
+    "icono": "🍽️"
+  },
+  {
+    "id": "deseo",
+    "titulo": "Un deseo (casi) sin límites",
+    "coste": 300,
+    "icono": "🧞"
+  }
+]

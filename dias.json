@@ -3,7 +3,7 @@
     "dia": 1,
     "titulo": "Empieza la cuenta atrás",
     "mensaje": "Amooooor\n\n  No te ibas a quedar sin tu supercalendario de adviento, aunque sea digital :( \n\n Por todo lo que haces por mi, porque me ayudas siempre que puedes, por como eres, por la relacion tan bonita que tenemos, porque te lo mereces, porque eres la mejor, porque eres la mas guapa, porque te quiero mucho. \n\n TE AMO MUCHIIIIIISIMOOO <3",
-    "imagen": "ojoscor.png",
+    "imagen": "images/ojoscor.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "carta"
@@ -12,7 +12,7 @@
     "dia": 2,
     "titulo": "Vale por un masaje de 5 minutazos",
     "mensaje": "Este vale te da derecho a:\n\n• Elegir el momento que quieras para que lo haga (sin quejas)\n• Tu decides donde y como lo hago\n• De regalo trae unos besos y abrazos\n\nCanjeable cuando quieras en diciembre.",
-    "imagen": "vale-masaje-5min.png",
+    "imagen": "images/vale-masaje-5min.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "vale"
@@ -52,20 +52,34 @@
     "dia": 6,
     "titulo": "No me apetece cocinar",
     "mensaje": "Este vale te da derecho a:\n\n• Elegir un dia para que yo haga la comida o la cena \n• Tu decides lo que comemos \n• No me puedo quejar ni posponerlo\n• Puedo pedirte ayuda en algun momento pero no todo el rato \n\nCanjeable cuando quieras.",
-    "imagen": "./cocinar.png",
+    "imagen": "images/cocinar.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
     "tipo": "vale"
   },
   {
     "dia": 7,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
-    "enlaceTexto": "",
-    "enlaceUrl": "",
-    "tipo": "reto",
-    "listo": false
+    "titulo": "Nuestro Heardle",
+    "mensaje": "Adivina la canción. Cada fallo te da más segundos.",
+    "audio": "audio/vl.mp3",
+    "respuesta": "Vehiculo Longo",
+    "artista": "John Pollon",
+    "inicio": 0,
+    "tiempos": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "aceptar": [
+      "Vehículo Longo"
+    ],
+    "mensajeAcierto": "Bieen amooor, confiaba en que la ibas a adivinar, TE AMOO😘",
+    "mensajeFallo": "Casi... pero no pasa nada, ahora la tendremos que escuchar mas jejeje",
+    "enlaceTexto": "Escúchala entera",
+    "enlaceUrl": "https://open.spotify.com/intl-es/track/0GHaZd4ggGCx2RlMsDr9Vj?si=5e77c7605d9e4cf6",
+    "tipo": "heardle"
   },
   {
     "dia": 8,
@@ -79,23 +93,28 @@
   },
   {
     "dia": 9,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "Pesca de patos",
+    "mensaje": "Toca el agua para lanzar el anzuelo y pesca los patitos de goma. ¡Se mueven, calcula bien! Los pequeños valen doble, el dorado x5 y cuidado con las botas viejas (restan). Acumula puntos para canjearlos por premios 🎁",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "vale",
-    "listo": false
+    "tipo": "patos",
+    "duracion": 30,
+    "puntosPato": 10,
+    "mensajeFinal": "Tus puntos ya están en tu cartera de puntos⭐ Pulsa el botón de puntos de arriba para canjearlos.",
+    "dificultad": 1
   },
   {
     "dia": 10,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
+    "titulo": "Nuestro puzzle",
+    "mensaje": "Toca dos piezas para intercambiarlas y rehaz la foto.",
+    "imagen": "images/port.jpeg",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "recuerdo",
-    "listo": false
+    "tipo": "puzzle",
+    "filas": 4,
+    "columnas": 4,
+    "mensajeFinal": "Mira que guapos, me gusto mucho este viaje. Te amo ❤️"
   },
   {
     "dia": 11,
@@ -109,13 +128,26 @@
   },
   {
     "dia": 12,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "Sopa de letras",
+    "mensaje": "Encuentra todas las palabras. Arrastra el dedo sobre las letras para marcarlas.",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta",
-    "listo": false
+    "tipo": "sopa",
+    "palabras": [
+      "AMOR",
+      "BESOS",
+      "ABRAZOS",
+      "COLOMBIA",
+      "NAVIDAD",
+      "FAMILIA",
+      "REGALO",
+      "JUNTOS"
+    ],
+    "tamano": 10,
+    "diagonales": true,
+    "inversas": true,
+    "mensajeFinal": "Todas estas palabras me recuerdan a ti ❤️"
   },
   {
     "dia": 13,
@@ -129,13 +161,27 @@
   },
   {
     "dia": 14,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
-    "enlaceTexto": "",
-    "enlaceUrl": "",
-    "tipo": "recuerdo",
-    "listo": false
+    "titulo": "Nuestro Heardle",
+    "mensaje": "Adivina la canción. Cada fallo te da más segundos.",
+    "audio": "audio/14.mp3",
+    "respuesta": "14 Febreros",
+    "artista": "Quevedo",
+    "inicio": 0,
+    "tiempos": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "aceptar": [
+      "14Febreros"
+    ],
+    "mensajeAcierto": "Eres la mejor, esta si que era dificil, ojala pasar contigo muchos 14 febreros, TE AMO MUUUUCHO 😘",
+    "mensajeFallo": "Esta era mas dificil, sin letra ni nada, los 14 febreros siempre a tu lado 😘",
+    "enlaceTexto": "Escúchala entera",
+    "enlaceUrl": "https://open.spotify.com/intl-es/track/1qIUiG9nhThK6es9pFMlwO?si=349e6753225c4030",
+    "tipo": "heardle"
   },
   {
     "dia": 15,
@@ -159,13 +205,14 @@
   },
   {
     "dia": 17,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "Dardos navideños",
+    "mensaje": "Pulsa «Lanzar» cuando la mira esté cerca del centro. Cada vez va más rápido. ¡Puntos para canjear! 🎁",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "vale",
-    "listo": false
+    "tipo": "dardos",
+    "dardos": 5,
+    "mensajeFinal": "Puntos al monedero ⭐ Pulsa el botón de puntos de arriba para canjearlos."
   },
   {
     "dia": 18,
