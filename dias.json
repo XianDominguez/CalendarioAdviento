@@ -83,13 +83,15 @@
   },
   {
     "dia": 8,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
+    "titulo": "Nuestro puzzle",
+    "mensaje": "Toca dos piezas para intercambiarlas y rehaz la foto.",
+    "imagen": "images/port.jpeg",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta",
-    "listo": false
+    "tipo": "puzzle",
+    "filas": 4,
+    "columnas": 4,
+    "mensajeFinal": "Mira que guapos, me gusto mucho este viaje. Te amo ❤️"
   },
   {
     "dia": 9,
@@ -106,15 +108,13 @@
   },
   {
     "dia": 10,
-    "titulo": "Nuestro puzzle",
-    "mensaje": "Toca dos piezas para intercambiarlas y rehaz la foto.",
-    "imagen": "images/port.jpeg",
+    "titulo": "Sorpresa en preparación...",
+    "mensaje": "Sorpresa en preparación...",
+    "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "puzzle",
-    "filas": 4,
-    "columnas": 4,
-    "mensajeFinal": "Mira que guapos, me gusto mucho este viaje. Te amo ❤️"
+    "tipo": "vale",
+    "listo": false
   },
   {
     "dia": 11,
