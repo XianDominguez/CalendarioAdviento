@@ -108,26 +108,6 @@
   },
   {
     "dia": 10,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
-    "enlaceTexto": "",
-    "enlaceUrl": "",
-    "tipo": "vale",
-    "listo": false
-  },
-  {
-    "dia": 11,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
-    "enlaceTexto": "",
-    "enlaceUrl": "",
-    "tipo": "reto",
-    "listo": false
-  },
-  {
-    "dia": 12,
     "titulo": "Sopa de letras",
     "mensaje": "Encuentra todas las palabras. Arrastra el dedo sobre las letras para marcarlas.",
     "imagen": "",
@@ -148,6 +128,26 @@
     "diagonales": true,
     "inversas": true,
     "mensajeFinal": "Todas estas palabras me recuerdan a ti ❤️"
+  },
+  {
+    "dia": 11,
+    "titulo": "Para cuando me eches de menos",
+    "mensaje": "Sorpresa en preparación...",
+    "imagen": "",
+    "enlaceTexto": "",
+    "enlaceUrl": "",
+    "tipo": "carta",
+    "listo": false
+  },
+  {
+    "dia": 12,
+    "titulo": "Sorpresa en preparación...",
+    "mensaje": "Sorpresa en preparación...",
+    "imagen": "",
+    "enlaceTexto": "",
+    "enlaceUrl": "",
+    "tipo": "vale",
+    "listo": false
   },
   {
     "dia": 13,
