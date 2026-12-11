@@ -1,5 +1,5 @@
 // Sube la versión si cambias archivos de la app (no hace falta para dias.json)
-const CACHE = 'adviento-2026-v9';
+const CACHE = 'adviento-2026-v10';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'arbol.png', 'personaje-el.png', 'personaje-ella.png'];
 
 self.addEventListener('install', e => {

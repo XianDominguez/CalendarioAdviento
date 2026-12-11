@@ -188,3 +188,14 @@ header{margin-bottom:20px}
 .rw button{border:0;border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--gold);font:600 .95rem var(--sans);touch-action:manipulation}
 .rw button:disabled{opacity:.4}
 .rw.used{opacity:.7}
+
+/* Preguntas */
+.qq{font:600 1.25rem/1.3 var(--serif);margin:0 0 14px}
+.qo{display:grid;gap:8px;margin:0 0 14px}
+.qb{padding:14px;border-radius:14px;border:2px solid rgba(58,29,37,.18);background:#fff8ea;color:var(--ink-dark);font:600 1rem var(--sans);text-align:left;touch-action:manipulation}
+.qb:not(:disabled):active{transform:scale(.98)}
+.qb:disabled{opacity:1}
+.qb.ok{background:#25694d;border-color:#25694d;color:#fff}
+.qb.no{background:#f3d3d6;border-color:#c0505f}
+.qf{white-space:pre-line;margin:0 0 12px;padding:12px;border-radius:14px;background:rgba(58,29,37,.08);font-size:.98rem;line-height:1.45}
+.qf.ok{background:rgba(37,105,77,.14)}

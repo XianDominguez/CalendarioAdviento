@@ -131,13 +131,49 @@
   },
   {
     "dia": 11,
-    "titulo": "Para cuando me eches de menos",
-    "mensaje": "Sorpresa en preparación...",
+    "titulo": "¿Cuánto me conoces?",
+    "mensaje": "3 preguntas sobre mí. Cada acierto vale 10 puntos para tu cartera ⭐",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta",
-    "listo": false
+    "tipo": "preguntas",
+    "puntosPregunta": 10,
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál es mi color favorito?",
+        "opciones": [
+          "Azul",
+          "Rojo",
+          "Verde",
+          "Amarillo"
+        ],
+        "correcta": 2,
+        "explicacion": "Lo sabías 😏"
+      },
+      {
+        "pregunta": "¿Qué es lo que más me gusta hacer contigo?",
+        "opciones": [
+          "Cantar en el coche",
+          "Ver series",
+          "Cocinar",
+          "Viajar"
+        ],
+        "correcta": 3,
+        "explicacion": "Esta era dificil, pero seguro que la acertaste, yo confio"
+      },
+      {
+        "pregunta": "¿Cuál es mi comida favorita?",
+        "opciones": [
+          "Hamburguesa",
+          "Tortilla de mi abuela",
+          "Ensalda de pasta de mi ma",
+          "Pizza de atun y bacon"
+        ],
+        "correcta": 1,
+        "explicacion": "Estoy seguro de que la acertaste <3, o eso espero..."
+      }
+    ],
+    "mensajeFinal": "Te amooo ❤️ Me conoces muy bien. Tus puntos ya se sumaron"
   },
   {
     "dia": 12,

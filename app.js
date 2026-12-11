@@ -3,8 +3,8 @@
   const K = d => `adviento_${YEAR}_dia_${d}`;
   const UI_KEY = `adviento_${YEAR}_preview_ui`, CACHE_KEY = `adviento_${YEAR}_dias_cache`;
   const $ = id => document.getElementById(id);
-  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯', video: '🎬', wordle: '🔤', heardle: '🎧', patos: '🦆', puzzle: '🧩', sopa: '🔠', dardos: '🎯' };
-  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto', video: 'Vídeo', wordle: 'Wordle', heardle: 'Heardle', patos: 'Pesca de patos', puzzle: 'Puzzle', sopa: 'Sopa de letras', dardos: 'Dardos' };
+  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯', video: '🎬', wordle: '🔤', heardle: '🎧', patos: '🦆', puzzle: '🧩', sopa: '🔠', dardos: '🎯', preguntas: '❓' };
+  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto', video: 'Vídeo', wordle: 'Wordle', heardle: 'Heardle', patos: 'Pesca de patos', puzzle: 'Puzzle', sopa: 'Sopa de letras', dardos: 'Dardos', preguntas: 'Preguntas' };
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -725,10 +725,59 @@
     if (over()) onDone(won());
   }
 
+  // --- Preguntas sobre ti (tipo "preguntas"): N puntos por acierto, una sola vez ---
+  function startPreguntas(d, persist, finish) {
+    const root = $('m-game'); root.innerHTML = '';
+    const qs = d.preguntas, PTS = +d.puntosPregunta || 10, SK = `adviento_${YEAR}_preg_${d.dia}`;
+    let ans = [];
+    if (persist) { try { ans = JSON.parse(store.get(SK)) || []; } catch {} }
+    if (!Array.isArray(ans)) ans = [];
+    ans = ans.slice(0, qs.length);
+    const hits = () => ans.reduce((n, a, i) => n + (a === qs[i].correcta ? 1 : 0), 0);
+    function paint(review) {
+      root.innerHTML = '';
+      if (ans.length >= qs.length && !review) {
+        const box = mk('div', 'gres');
+        box.append(mk('b', null, `⭐ ${hits() * PTS} puntos`), mk('span', null, `${hits()} de ${qs.length} aciertos · Sumados a tu monedero 🎁`));
+        root.appendChild(box);
+        finish('');
+        return;
+      }
+      finish(null);
+      const qi = review ? ans.length - 1 : ans.length, q = qs[qi];
+      const hud = mk('div', 'ghud');
+      hud.append(mk('span', null, `Pregunta ${qi + 1} de ${qs.length}`), mk('span', null, `⭐ ${hits() * PTS}`));
+      root.append(hud, mk('p', 'qq', q.pregunta));
+      const box = mk('div', 'qo');
+      q.opciones.forEach((o, i) => {
+        const b = mk('button', 'qb', o); b.type = 'button';
+        if (review) {
+          b.disabled = true;
+          if (i === q.correcta) b.classList.add('ok'); else if (i === ans[qi]) b.classList.add('no');
+        } else b.onclick = () => {
+          ans.push(i);
+          if (persist) store.set(SK, JSON.stringify(ans));
+          store.set(PK(d.dia), String(hits() * PTS));   // se sobrescribe: nunca suma dos veces
+          updatePuntos(); paint(true);
+        };
+        box.appendChild(b);
+      });
+      root.appendChild(box);
+      if (review) {
+        const ok = ans[qi] === q.correcta;
+        root.appendChild(mk('p', 'qf ' + (ok ? 'ok' : 'no'), (ok ? `¡Correcto! +${PTS} ⭐` : 'Casi… 0 puntos 😅') + (q.explicacion ? '\n' + q.explicacion : '')));
+        const nx = mk('button', 'gbtn', ans.length >= qs.length ? 'Ver resultado' : 'Siguiente'); nx.type = 'button';
+        nx.onclick = () => paint(false);
+        root.appendChild(nx);
+      }
+    }
+    paint(false);
+  }
+
   function showModal(d, persist) {
     const isW = d.tipo === 'wordle' && !!d.palabra;
     const isH = d.tipo === 'heardle' && !!d.audio && !!d.respuesta;
-    const isG = d.tipo === 'patos' || d.tipo === 'dardos' || (d.tipo === 'puzzle' && !!d.imagen) || (d.tipo === 'sopa' && Array.isArray(d.palabras) && d.palabras.length > 0);
+    const isG = d.tipo === 'patos' || d.tipo === 'dardos' || (d.tipo === 'puzzle' && !!d.imagen) || (d.tipo === 'sopa' && Array.isArray(d.palabras) && d.palabras.length > 0) || (d.tipo === 'preguntas' && Array.isArray(d.preguntas) && d.preguntas.length > 0);
     $('m-tipo').textContent = `${ICON[d.tipo] || '✨'} ${LABEL[d.tipo] || 'Sorpresa'} · Día ${d.dia}`;
     $('m-titulo').textContent = d.titulo || '';
     $('m-msg').textContent = d.mensaje || '';
@@ -764,6 +813,7 @@
       if (d.tipo === 'patos') pointsGame(d, persist, buildPatos(d), finish, '🎣 ¡A pescar!');
       else if (d.tipo === 'dardos') pointsGame(d, persist, buildDardos(d), finish, '🎯 ¡A lanzar!');
       else if (d.tipo === 'puzzle') startPuzzle(d, persist, finish);
+      else if (d.tipo === 'preguntas') startPreguntas(d, persist, finish);
       else startSopa(d, persist, finish);
     }
     $('modal').hidden = false;
