@@ -185,14 +185,15 @@
     "tipo": "carta"
   },
   {
-    "dia": 13,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+   "dia": 13,
+    "titulo": "Dardos navideños",
+    "mensaje": "Pulsa «Lanzar» cuando la mira esté cerca del centro. Cada vez va más rápido. ¡Puntos para canjear! 🎁",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "vale",
-    "listo": false
+    "tipo": "dardos",
+    "dardos": 5,
+    "mensajeFinal": "Puntos al monedero ⭐ Pulsa el botón de puntos de arriba para canjearlos."
   },
   {
     "dia": 14,
@@ -247,7 +248,8 @@
     "enlaceUrl": "",
     "tipo": "dardos",
     "dardos": 5,
-    "mensajeFinal": "Puntos al monedero ⭐ Pulsa el botón de puntos de arriba para canjearlos."
+    "mensajeFinal": "Puntos al monedero ⭐ Pulsa el botón de puntos de arriba para canjearlos.",
+     "listo": false
   },
   {
     "dia": 18,
