@@ -221,13 +221,12 @@
   },
   {
     "dia": 15,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
+    "titulo": "Nuestro Dia",
+    "mensaje": "Para el dia 15 no podia ser otra cosa mas que una carta, es el dia especial del mes, mucho mas que el 24.\n\n Tengo muchas ganas de estar contigo, ya no queda casi nada, quiero abrazarte y pasar toda una tarde abrazandote viendo una serie o haciendo cualquier cosa. \n\n Porque estar contigo me hace feliz, haciendo cosas o simplemente estando juntos y es lo que mas echo de menos de estar lejos de ti :( . \n\n Por eso esta carta viene acompañada de un VALEEE, pero no es para ti, es para MIII. Un vale por una tarde de mimos tuyos. ;)",
+    "imagen": "images/mimos.png",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "reto",
-    "listo": false
+    "tipo": "carta"
   },
   {
     "dia": 16,
