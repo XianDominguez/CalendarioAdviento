@@ -230,13 +230,15 @@
   },
   {
     "dia": 16,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
-    "imagen": "",
+    "titulo": "Nuestro puzzle",
+    "mensaje": "Toca dos piezas para intercambiarlas y rehaz la foto.",
+    "imagen": "images/boda.jpeg",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "carta",
-    "listo": false
+    "tipo": "puzzle",
+    "filas": 4,
+    "columnas": 4,
+    "mensajeFinal": "Te amoooooo ❤️"
   },
   {
     "dia": 17,
