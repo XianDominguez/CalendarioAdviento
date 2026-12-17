@@ -240,17 +240,17 @@
     "columnas": 4,
     "mensajeFinal": "Te amoooooo ❤️"
   },
-  {
+ {
     "dia": 17,
-    "titulo": "Dardos navideños",
-    "mensaje": "Pulsa «Lanzar» cuando la mira esté cerca del centro. Cada vez va más rápido. ¡Puntos para canjear! 🎁",
+    "titulo": "Nuestro Wordle",
+    "mensaje": "Adivina la palabra de 6 letras en 5 intentos.\nVerde: letra en su sitio. Amarillo: está, pero en otro lugar. Gris: no está.",
+    "palabra": "JUNTOS",
+    "intentos": 5,
+    "mensajeFinal": "Bieeen, seguro que lo conseguiste a que si? Mañana vuelvo osea que mañana ya estaremos JUUUNTOOOOS",
     "imagen": "",
     "enlaceTexto": "",
     "enlaceUrl": "",
-    "tipo": "dardos",
-    "dardos": 5,
-    "mensajeFinal": "Puntos al monedero ⭐ Pulsa el botón de puntos de arriba para canjearlos.",
-     "listo": false
+    "tipo": "wordle"
   },
   {
     "dia": 18,
