@@ -253,14 +253,27 @@
     "tipo": "wordle"
   },
   {
+
     "dia": 18,
-    "titulo": "Sorpresa en preparación...",
-    "mensaje": "Sorpresa en preparación...",
+
+    "titulo": "Dale al topo",
+
+    "mensaje": "Toca los topos antes de que se escondan. Tienes 30 segundos y cada topo vale 5 puntos ⭐. ¡Se van haciendo más rápidos!",
+
     "imagen": "",
+
     "enlaceTexto": "",
+
     "enlaceUrl": "",
-    "tipo": "recuerdo",
-    "listo": false
+
+    "tipo": "topos",
+
+    "duracion": 30,
+
+    "puntosTopo": 5,
+
+    "mensajeFinal": "Puntos guardados ⭐ Pulsa el botón de puntos de arriba para canjearlos."
+
   },
   {
     "dia": 19,

@@ -3,8 +3,8 @@
   const K = d => `adviento_${YEAR}_dia_${d}`;
   const UI_KEY = `adviento_${YEAR}_preview_ui`, CACHE_KEY = `adviento_${YEAR}_dias_cache`;
   const $ = id => document.getElementById(id);
-  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯', video: '🎬', wordle: '🔤', heardle: '🎧', patos: '🦆', puzzle: '🧩', sopa: '🔠', dardos: '🎯', preguntas: '❓' };
-  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto', video: 'Vídeo', wordle: 'Wordle', heardle: 'Heardle', patos: 'Pesca de patos', puzzle: 'Puzzle', sopa: 'Sopa de letras', dardos: 'Dardos', preguntas: 'Preguntas' };
+  const ICON = { carta: '💌', vale: '🎟️', recuerdo: '📸', reto: '🎯', video: '🎬', wordle: '🔤', heardle: '🎧', patos: '🦆', puzzle: '🧩', sopa: '🔠', dardos: '🎯', preguntas: '❓', topos: '🔨' };
+  const LABEL = { carta: 'Carta', vale: 'Vale', recuerdo: 'Recuerdo', reto: 'Reto', video: 'Vídeo', wordle: 'Wordle', heardle: 'Heardle', patos: 'Pesca de patos', puzzle: 'Puzzle', sopa: 'Sopa de letras', dardos: 'Dardos', preguntas: 'Preguntas', topos: 'Topos' };
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -413,6 +413,100 @@
     };
   }
 
+  // --- Dale al topo ---
+  function buildTopos(d) {
+    return (root, end) => {
+      const DUR = +d.duracion || 45, PTS = +d.puntosTopo || 5;
+      const W = 320, H = 300, XS = [56, 160, 264], YS = [108, 190, 272], RISE = .14, FALL = .14;
+      const hud = mk('div', 'ghud'), sc = mk('span', null, '⭐ 0'), tm = mk('span', null, `⏱ ${DUR} s`);
+      hud.append(sc, tm);
+      const cv = mk('canvas', 'pcv'), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+      root.append(hud, cv, mk('p', 'hinfo', `Toca cada topo antes de que se esconda: +${PTS} puntos por topo.`));
+      let score = 0, moles = [], pops = [], raf = 0, spawnAt = .4;
+      const t0 = performance.now(); let last = t0;
+      const upOf = m => {
+        if (m.hit) return m.up0 * Math.max(0, 1 - m.ht / .3);
+        return m.t < RISE ? m.t / RISE : m.t < RISE + m.life ? 1 : Math.max(0, 1 - (m.t - RISE - m.life) / FALL);
+      };
+      function spawn(el) {
+        const free = [];
+        for (let i = 0; i < 9; i++) if (!moles.some(m => m.h === i)) free.push(i);
+        if (!free.length) return;
+        moles.push({ h: free[Math.floor(Math.random() * free.length)], t: 0, life: Math.max(.5, 1.1 - el * .013), hit: false, up0: 0, ht: 0 });
+      }
+      function update(dt, el) {
+        spawnAt -= dt;
+        if (spawnAt <= 0 && moles.length < 3) { spawn(el); spawnAt = Math.max(.3, .8 - el * .011) * (.75 + Math.random() * .5); }
+        moles.forEach(m => { if (m.hit) m.ht += dt; else m.t += dt; });
+        moles = moles.filter(m => m.hit ? m.ht < .3 : m.t < RISE + m.life + FALL);
+        pops.forEach(p => { p.t += dt; });
+        pops = pops.filter(p => p.t < .7);
+      }
+      function drawMole(m, cx, cy) {
+        const up = upOf(m); if (up <= 0) return;
+        const my = cy + 34 - up * 52;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(cx - 60, cy - 100, 120, 102); ctx.clip();
+        ctx.fillStyle = '#8a5a3c';
+        ctx.beginPath(); ctx.arc(cx - 22, my - 24, 8, 0, 7); ctx.arc(cx + 22, my - 24, 8, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, my, 28, 34, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#e8b9a0'; ctx.beginPath(); ctx.ellipse(cx, my + 8, 17, 15, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#e98a9a'; ctx.beginPath(); ctx.ellipse(cx, my + 1, 7, 5, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillRect(cx - 5, my + 7, 4.5, 6); ctx.fillRect(cx + .5, my + 7, 4.5, 6);
+        ctx.strokeStyle = '#2b1420'; ctx.fillStyle = '#2b1420'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+        [-10, 10].forEach(dx => {
+          if (m.hit) { ctx.beginPath(); ctx.moveTo(cx + dx - 4, my - 13); ctx.lineTo(cx + dx + 4, my - 5); ctx.moveTo(cx + dx + 4, my - 13); ctx.lineTo(cx + dx - 4, my - 5); ctx.stroke(); }
+          else { ctx.beginPath(); ctx.arc(cx + dx, my - 9, 3.6, 0, 7); ctx.fill(); }
+        });
+        ctx.restore();
+      }
+      function draw() {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9bd873'); g.addColorStop(1, '#5fa84a');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 9; i++) {
+          const cx = XS[i % 3], cy = YS[Math.floor(i / 3)];
+          ctx.fillStyle = '#3b2416'; ctx.beginPath(); ctx.ellipse(cx, cy, 40, 14, 0, 0, 7); ctx.fill();
+          const m = moles.find(x => x.h === i); if (m) drawMole(m, cx, cy);
+          ctx.fillStyle = '#6fb852'; ctx.strokeStyle = '#3f7a31'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(cx, cy, 42, 15, 0, 0, Math.PI); ctx.fill(); ctx.stroke();
+        }
+        pops.forEach(p => {
+          ctx.globalAlpha = 1 - p.t / .7;
+          ctx.font = '700 26px -apple-system,system-ui,sans-serif'; ctx.textAlign = 'center';
+          ctx.lineWidth = 5; ctx.strokeStyle = '#3a1d25'; ctx.strokeText(`+${PTS}`, p.x, p.y - p.t * 40);
+          ctx.fillStyle = '#fff'; ctx.fillText(`+${PTS}`, p.x, p.y - p.t * 40);
+          ctx.globalAlpha = 1;
+        });
+      }
+      function loop(now) {
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        const el = (now - t0) / 1000;
+        if (el >= DUR) { cancelAnimationFrame(raf); return end(score); }
+        tm.textContent = `⏱ ${Math.ceil(DUR - el)} s`;
+        update(dt, el); draw();
+        raf = requestAnimationFrame(loop);
+      }
+      cv.onpointerdown = e => {
+        e.preventDefault();
+        const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+        for (const m of moles) {
+          if (m.hit || upOf(m) < .25) continue;
+          const cx = XS[m.h % 3], cy = YS[Math.floor(m.h / 3)];
+          if (Math.abs(x - cx) < 44 && y > cy - 80 && y < cy + 14) {
+            m.up0 = upOf(m); m.hit = true; m.ht = 0;
+            score += PTS; sc.textContent = `⭐ ${score}`;
+            pops.push({ x: cx, y: cy - 56, t: 0 });
+            break;
+          }
+        }
+      };
+      raf = requestAnimationFrame(loop);
+      return () => { cancelAnimationFrame(raf); };
+    };
+  }
+
   // --- Dardos ---
   function buildDardos(d) {
     return (root, end) => {
@@ -777,7 +871,7 @@
   function showModal(d, persist) {
     const isW = d.tipo === 'wordle' && !!d.palabra;
     const isH = d.tipo === 'heardle' && !!d.audio && !!d.respuesta;
-    const isG = d.tipo === 'patos' || d.tipo === 'dardos' || (d.tipo === 'puzzle' && !!d.imagen) || (d.tipo === 'sopa' && Array.isArray(d.palabras) && d.palabras.length > 0) || (d.tipo === 'preguntas' && Array.isArray(d.preguntas) && d.preguntas.length > 0);
+    const isG = d.tipo === 'patos' || d.tipo === 'dardos' || d.tipo === 'topos' || (d.tipo === 'puzzle' && !!d.imagen) || (d.tipo === 'sopa' && Array.isArray(d.palabras) && d.palabras.length > 0) || (d.tipo === 'preguntas' && Array.isArray(d.preguntas) && d.preguntas.length > 0);
     $('m-tipo').textContent = `${ICON[d.tipo] || '✨'} ${LABEL[d.tipo] || 'Sorpresa'} · Día ${d.dia}`;
     $('m-titulo').textContent = d.titulo || '';
     $('m-msg').textContent = d.mensaje || '';
@@ -812,6 +906,7 @@
       };
       if (d.tipo === 'patos') pointsGame(d, persist, buildPatos(d), finish, '🎣 ¡A pescar!');
       else if (d.tipo === 'dardos') pointsGame(d, persist, buildDardos(d), finish, '🎯 ¡A lanzar!');
+      else if (d.tipo === 'topos') pointsGame(d, persist, buildTopos(d), finish, '🔨 ¡A darles!');
       else if (d.tipo === 'puzzle') startPuzzle(d, persist, finish);
       else if (d.tipo === 'preguntas') startPreguntas(d, persist, finish);
       else startSopa(d, persist, finish);
